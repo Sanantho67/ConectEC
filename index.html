@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ConectEC</title>
+
+<style>
+:root {
+  --azul:#003366;
+  --amarillo:#ffcc00;
+  --rojo:#d32f2f;
+  --verde:#28a745;
+}
+
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#111;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.phone{
+  width:360px;
+  height:720px;
+  background:white;
+  border-radius:30px;
+  overflow:hidden;
+  box-shadow:0 0 25px rgba(0,0,0,0.5);
+  display:flex;
+  flex-direction:column;
+}
+
+header{
+  background:var(--azul);
+  color:white;
+  text-align:center;
+  padding:10px;
+  border-bottom:5px solid var(--amarillo);
+}
+
+header img{
+  width:60px;
+  height:auto;
+  object-fit:contain;
+  display:block;
+  margin:auto;
+  background:white;
+  padding:3px;
+  border-radius:10px;
+}
+
+header h2{ margin:5px 0; }
+header p{ margin:0; font-size:12px; }
+
+nav{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding:8px;
+  background:#f5f5f5;
+}
+
+nav button{
+  padding:6px;
+  border:none;
+  background:#ddd;
+  border-radius:8px;
+  font-size:11px;
+  cursor:pointer;
+}
+
+#pantalla{
+  flex:1;
+  padding:15px;
+  overflow-y:auto;
+  text-align:center;
+}
+
+.card{
+  border:1px solid #ddd;
+  padding:10px;
+  margin:10px 0;
+  border-radius:10px;
+  text-align:left;
+}
+
+.comentario{
+  font-size: 11px;
+  color: #555;
+  background: #f9f9f9;
+  padding: 5px;
+  border-left: 3px solid var(--azul);
+  margin-top: 5px;
+}
+
+.negativo{ border-left: 3px solid var(--rojo); }
+
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.filter-btn {
+  padding: 5px 15px;
+  border-radius: 15px;
+  border: 1px solid var(--azul);
+  background: white;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.filter-active {
+  background: var(--azul);
+  color: white;
+}
+
+.btn{
+  margin-top:10px;
+  padding:10px;
+  width:90%;
+  background:var(--rojo);
+  color:white;
+  border:none;
+  border-radius:10px;
+  cursor: pointer;
+}
+
+.btn-postulado { background: var(--verde) !important; }
+
+.btn-reportar {
+  background: #555;
+  font-size: 10px;
+  width: auto;
+  padding: 5px 10px;
+  margin-top: 5px;
+}
+
+.alerta{ background:#ffe5e5; color:var(--rojo); padding:12px; border-radius:10px; }
+input{ width:90%; padding:10px; margin-top:10px; }
+#resp{ margin-top:10px; display:none; background:#d4edda; padding:10px; border-radius:10px; }
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+<header>
+  <img src="WhatsApp Image 2026-04-15 at 9.41.28 PM.jpeg" alt="Logo">
+  <h2>ConectEC</h2>
+  <p>Conectando oportunidades 🇪🇨</p>
+</header>
+
+<nav>
+<button onclick="mostrar('inicio')">Inicio</button>
+<button onclick="mostrar('trabajo')">Explorar</button>
+<button onclick="mostrar('alerta')">Alertas</button>
+<button onclick="mostrar('usuarios')">Usuarios</button>
+<button onclick="mostrar('sms')">SMS</button>
+<button onclick="mostrar('perfil')">Perfil</button>
+</nav>
+
+<div id="pantalla">
+  <h2>👋 Bienvenido</h2>
+  <p>Encuentra oportunidades cerca de ti 🚀</p>
+</div>
+</div>
+
+<script>
+// Función para el botón Aplicar/Inscribirse (Toggle)
+function toggleAccion(btn, tipo) {
+    let textoOriginal = tipo === 'curso' ? 'Inscribirse' : 'Aplicar';
+    if (btn.classList.contains('btn-postulado')) {
+        btn.classList.remove('btn-postulado');
+        btn.innerText = textoOriginal;
+        btn.style.background = "var(--rojo)";
+    } else {
+        btn.classList.add('btn-postulado');
+        btn.innerText = "¡Listo! ✅ (Toca para Cancelar)";
+        btn.style.background = "var(--verde)";
+    }
+}
+
+function mostrar(s){
+    let p=document.getElementById("pantalla");
+
+    if(s==="inicio"){
+        p.innerHTML=`<h2>👋 Bienvenido</h2><p>Encuentra trabajo o capacitación cerca de ti 🚀</p>`;
+    }
+
+    if(s==="trabajo"){
+        p.innerHTML=`<h2>💼 Explorar</h2>
+        <div class="filter-bar">
+            <button class="filter-btn filter-active" id="btn-emp" onclick="filtrar('empleos')">Empleos</button>
+            <button class="filter-btn" id="btn-cur" onclick="filtrar('cursos')">Cursos</button>
+        </div>
+        <div id="lista-contenido"></div>`;
+        filtrar('empleos');
+    }
+
+    if(s==="alerta"){
+        p.innerHTML=`<h2>🚨 Alertas</h2><div class="alerta">🚨 Robo confirmado en zona sur<br>⚠️ Zona en riesgo: norte</div>`;
+    }
+
+    if(s==="usuarios"){
+        p.innerHTML=`<h2>🔍 Usuarios Relevantes</h2>
+        <div class="card">
+            <strong>Nicolas Bustamante</strong> (4/5 ⭐)
+            <div class="comentario">✅ Puntual en entregas.</div>
+            <div class="comentario negativo">❌ Demora en responder mensajes.</div>
+            <button class="btn btn-reportar" onclick="alert('Usuario reportado')">Reportar Cuenta</button>
+        </div>
+        <div class="card">
+            <strong>Yurizta Cedeño</strong> (5/5 ⭐)
+            <div class="comentario">✅ Excelente atención, muy amable.</div>
+            <button class="btn btn-reportar" onclick="alert('Usuario reportado')">Reportar Cuenta</button>
+        </div>
+        <div class="card">
+            <strong>Allison Pelaez</strong> (3/5 ⭐)
+            <div class="comentario">✅ Sabe mucho de contabilidad.</div>
+            <div class="comentario negativo">❌ Llegó tarde varias veces.</div>
+            <button class="btn btn-reportar" onclick="alert('Usuario reportado')">Reportar Cuenta</button>
+        </div>`;
+    }
+
+    if(s==="sms"){
+        p.innerHTML=`<h2>📩 SMS</h2><input id="msg" placeholder="Escribe 'trabajo', 'robo' o 'ayuda'"><button class="btn" onclick="sms()">Enviar</button><div id="resp"></div>`;
+    }
+
+    if(s==="perfil"){
+        p.innerHTML=`<h2>👤 Mi Perfil</h2>
+        <div class="card">
+            <strong>Anthony Sanchez</strong> (4/5 ⭐)<br>
+            Cédula verificada ✅<br><br>
+            <button class="btn btn-reportar" style="background:#444; width:100%" onclick="alert('Ajustes: Perfil puesto en modo privado para empresas externas')">⚙️ Configuración de Privacidad</button>
+            <hr>
+            <small>Reseñas:</small>
+            <div class="comentario">"Muy responsable en bodega." - Don Pan</div>
+        </div>`;
+    }
+}
+
+function filtrar(tipo){
+    let lista = document.getElementById("lista-contenido");
+    let bEmp = document.getElementById("btn-emp");
+    let bCur = document.getElementById("btn-cur");
+
+    if(tipo === 'empleos'){
+        bEmp.classList.add('filter-active');
+        bCur.classList.remove('filter-active');
+        lista.innerHTML = `
+            <div class="card">🥖 Panadería Don Pan<br>💰 $120/sem | Guayaquil<br><button class="btn" onclick="toggleAccion(this, 'empleo')">Aplicar</button></div>
+            <div class="card">🛒 Tienda Central<br>💰 $100/sem | Centro<br><button class="btn" onclick="toggleAccion(this, 'empleo')">Aplicar</button></div>`;
+    } else {
+        bCur.classList.add('filter-active');
+        bEmp.classList.remove('filter-active');
+        lista.innerHTML = `
+            <div class="card">📊 <strong>Contabilidad Básica</strong><br>💻 Virtual | 1 mes | <strong>GRATIS</strong><br>⭐ 4.5/5 (Útil para negocios)<br><button class="btn" onclick="toggleAccion(this, 'curso')">Inscribirse</button></div>
+            <div class="card">🥐 <strong>Panadería/Pastelería</strong><br>📍 Físico | 1 semana | <strong>$5.00</strong><br>⭐ 5/5 (Clases prácticas)<br><button class="btn" onclick="toggleAccion(this, 'curso')">Inscribirse</button></div>`;
+    }
+}
+
+function sms(){
+    let m=document.getElementById("msg").value.toLowerCase();
+    let r=document.getElementById("resp");
+    let t = m.includes("trabajo") ? "💼 Panadería y tienda disponibles" : 
+            m.includes("robo") ? "🚨 Alerta enviada" : 
+            m.includes("ayuda") ? "📌 Comandos: trabajo | robo | ayuda" : "❌ No reconocido";
+    r.style.display="none";
+    setTimeout(()=>{ r.innerText=t; r.style.display="block"; }, 800);
+}
+</script>
+</body>
+</html>
